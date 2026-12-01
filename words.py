@@ -19,6 +19,7 @@ file_path = script_dir / "words.txt"
 with open(file_path, 'r') as words:
     words_list = [line.strip() for line in words]
 # words_list is a list containing every word in the english language in alphabetical order
+original_length = len(words_list)
 
 start_time = time.perf_counter()
 
@@ -32,6 +33,7 @@ def ask_yes_no(prompt):
 print()
 print("This program accesses a massive list containing effectively every word in the english language.")
 print("It contains proper nouns, prefixes, abbreviations, hyphenated compound words, and some numbers.")
+print(f"It currently has {original_length:,} entries.")
 print()
 want_to_modify = ask_yes_no("Would you like to modify this list?")
 
@@ -40,23 +42,29 @@ if want_to_modify:
     remove_symbols = ask_yes_no("Remove entries including characters other than letters or digits?")
     if remove_symbols:
         words_list = [word for word in words_list if word.isalnum()]
+        print(f"The list now has {len(words_list):,} entries. ({original_length - len(words_list):,} have been removed in total)")
         remove_numbers = ask_yes_no("Remove entries with digits?")
         if remove_numbers:
             words_list = [word for word in words_list if word.isalpha()]
+            print(f"The list now has {len(words_list):,} entries. ({original_length - len(words_list):,} have been removed in total)")
+            
     else:
         remove_hyphens = ask_yes_no("Remove hyphenated entries?")
         if remove_hyphens:
             words_list = [word for word in words_list if not "-" in word]
+            print(f"The list now has {len(words_list):,} entries. ({original_length - len(words_list):,} have been removed in total)")
         else:
             nonos_as_in_number_of_nos_because_n_with_superscript_o_means_that_you_know_what_never_mind_forget_it += 2
 
     remove_capitals = ask_yes_no("Remove entries with capital letters? NOTE: Removing words containing capital letters can have unintended consequences.\nFor example, 'Scrabble' is a proper noun, and 'scrabble' is a verb, but only the former is in words.txt. Proceed?")
     if remove_capitals:
         words_list = [word for word in words_list if word.islower()]
+        print(f"The list now has {len(words_list):,} entries. ({original_length - len(words_list):,} have been removed in total)")
     else:
         remove_title_case = ask_yes_no("Remove title-cased entries?")
         if remove_title_case:
             words_list = [word for word in words_list if not word[0].isupper()]
+            print(f"The list now has {len(words_list):,} entries. ({original_length - len(words_list):,} have been removed in total)")
         else:
             nonos_as_in_number_of_nos_because_n_with_superscript_o_means_that_you_know_what_never_mind_forget_it += 2
 
@@ -64,6 +72,7 @@ if want_to_modify:
     if remove_without_vowels:
         vowels = {"A", "E", "I", "O", "U", "Y"}
         words_list = [word for word in words_list if not vowels.isdisjoint(word.upper())]
+        print(f"The list now has {len(words_list):,} entries. ({original_length - len(words_list):,} have been removed in total)")
     else:
         nonos_as_in_number_of_nos_because_n_with_superscript_o_means_that_you_know_what_never_mind_forget_it += 1
 
